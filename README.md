@@ -28,13 +28,16 @@ It runs a thread loop that adds `10` to the shared `bank_balance` `ITERATIONS` t
 
 It runs a thread loop that subtracts `10` from the shared `bank_balance` `ITERATIONS` times without a lock, which triggers a race condition when paired with `depositor()`.
 
-![image of thread_creation_join_output](./images/Image%20-5.png)
+![image of thread creatiuon join output](./images/Image%20-5.png)
 
 
 It creates the `depositor` and `withdrawer` threads (exiting on failure), waits for both to finish with `pthread_join()`, and prints the expected (`1000`) versus actual final `bank_balance` before returning `0`.
 
 ##compile, run and output 
+
+
 ![image of compile,run and output](./images/Image-6.png)
 
 
-##Task B : Shared log buffer corruption 
+
+##Task B : Shared log buffer corruption
