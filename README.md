@@ -40,6 +40,7 @@ The program was compiled with the -pthread option and executed. The final balanc
 
 
 ##Task B : Shared log buffer corruption
+
 ![Declaration of Global Shared Variables (log_race.c)](./images/Image-7.png)
 
 In this step, the required header files are included, and the number of threads (3) and writes per thread (5) are defined. A global character array log_buffer[50] and a global integer log_index = 0 are declared. Since they are global, all threads share them, which can cause a race condition when the threads access them without synchronization. log_index is declared volatile so the compiler reads it from memory when accessed, but this does not prevent the race condition.
