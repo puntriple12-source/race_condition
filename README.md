@@ -100,5 +100,5 @@ About registers: threads do not share registers. Each thread has its own registe
 Threads make sharing data easy, but unsynchronized access to shared data gives unpredictable and wrong results. Both programs lost updates. In real programs, the critical section (the whole read-modify-write) should be protected with a mutex, or C11 atomic operations should be used where suitable.
 
 ##Author
-Triple pn magar (250652)
 
+Triple pun magar (250652)
