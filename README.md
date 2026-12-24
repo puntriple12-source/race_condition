@@ -12,44 +12,44 @@ Explain why + and - updates on shared data are not atomic.
 Compare the memory behaviour of threads and fork() processes.
 
 ##Task A : Bank Account Race Condition
-![Header Files and Shared Variable Declaration (bank_race.c)](./images/Image-1.png)
+![Header Files and Shared Variable Declaration (bank_race.c)](./images/Image-01.png)
 
 Above code contains a code snippet where the global variable `bank_balance` is defined with the amoutn **1000**. 
 
-![ Creating and Joining the Depositor and Withdrawer Threads](./images/Image-2.png)
+![ Creating and Joining the Depositor and Withdrawer Threads](./images/Image-02.png)
 
 Inside main(), two thread handles, a and b, are declared. pthread_create() creates two threads: one runs the depositor function and the other runs the withdrawer function. If either thread cannot be created, an error message is printed and the program exits. pthread_join() then makes main() wait for both threads to finish before continuing.
 
-![Depositor Thread Function](./images/Image-3.png)
+![Depositor Thread Function](./images/Image-03.png)
 
 It runs a thread loop that adds `10` to the shared `bank_balance` `ITERATIONS` times without any lock, which triggers a race condition when paired with `withdrawer()`.
 
-![Withdrawer Thread Function](./images/Image-4.png)
+![Withdrawer Thread Function](./images/Image-04.png)
 
 It runs a thread loop that subtracts `10` from the shared `bank_balance` `ITERATIONS` times without a lock, which triggers a race condition when paired with `depositor()`.
 
-![Creating and Joining Threads and Printing the Balance](./images/Image-5.png)
+![Creating and Joining Threads and Printing the Balance](./images/Image-05.png)
 
 It creates the `depositor` and `withdrawer` threads (exiting on failure), waits for both to finish with `pthread_join()`, and prints the expected (`1000`) versus actual final `bank_balance` before returning `0`.
 
 ##compile, run and output 
 
-![Compilation and Output of bank_race.c](./images/Image-6.png)
+![Compilation and Output of bank_race.c](./images/Image-06.png)
 
 The program was compiled with the -pthread option and executed. The final balance is 1000, which matches the expected balance, so no lost updates were visible in this run. This does not mean the program is safe. Both threads update bank_balance without synchronization, so the result can differ between runs. A mutex lock can be used to prevent this.
 
 
 ##Task B : Shared log buffer corruption
 
-![Declaration of Global Shared Variables (log_race.c)](./images/Image-7.png)
+![Declaration of Global Shared Variables (log_race.c)](./images/Image-07.png)
 
 In this step, the required header files are included, and the number of threads (3) and writes per thread (5) are defined. A global character array log_buffer[50] and a global integer log_index = 0 are declared. Since they are global, all threads share them, which can cause a race condition when the threads access them without synchronization. log_index is declared volatile so the compiler reads it from memory when accessed, but this does not prevent the race condition.
 
-![Declaration of Thread Handles and Thread IDs in main()](./images/Image-8.png)
+![Declaration of Thread Handles and Thread IDs in main()](./images/Image-08.png)
 
 Inside main(), an array t of type pthread_t is declared to hold the handles of the three threads. A character array ids stores the IDs '1', '2' and '3'. Each thread is given one of these IDs, which it writes into the shared log_buffer.
 
-![Thread Function logger() Showing the Race Condition](./images/Image-9.png)
+![Thread Function logger() Showing the Race Condition](./images/Image-09.png)
 
 The logger() function is run by each of the three threads. Each thread gets its ID from the argument and loops 5 times. In each iteration, it reads log_index into a local variable idx, writes its ID into log_buffer[idx], and then sets log_index to idx + 1. The usleep(100) call adds a short delay between reading and writing, which makes the race condition much more likely. Several threads can read the same index and overwrite each other's entries, so some log entries are lost and the final log_index is usually less than the expected 15.
 
